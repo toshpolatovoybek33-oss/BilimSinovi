@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilimSinovi — Maktab Fanlari Test Platformasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .option-btn {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+        .subject-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .subject-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Yuqori Navigatsiya Paneli -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <span class="block text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">Bilim<span class="text-indigo-600 dark:text-indigo-400">Sinovi</span></span>
+                    <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">150 ta test savoli</span>
+                </div>
+            </button>
+
+            <!-- O'ng taraf tugmalari -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="home-nav-btn" onclick="goHome()" class="hidden px-3.5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors">
+                    Bosh sahifa
+                </button>
+                <!-- Light / Dark Mode tugmasi -->
+                <button id="theme-toggle" aria-label="Mavzuni almashtirish" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy Kontent -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- 1. BOSH SAHIFA -->
+        <section id="home-screen" class="animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+                <!-- Mualliflar nishoni (badge) -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold mb-5 shadow-sm">
+                    <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Mualliflar: Eshnazar, Zohirshox, Oybek</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+                    Bilimingizni <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">sinab ko'ring</span>
+                </h1>
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                    Maktab dasturi asosida tuzilgan 5 ta fan, jami 150 ta savol (har bir fanda 30 tadan). Natijalarni darhol ko'ring, izohlarni o'qing va bilimingizni mustahkamlang.
+                </p>
+            </div>
+
+            <!-- 5 ta fan kartochkasi -->
+            <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-8">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+
+            <!-- Aralash test banneri -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20">
+                <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-52 h-52 rounded-full bg-purple-400/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-2 backdrop-blur-sm">
+                            ✨ Tavsiya etiladi • 30 ta savol
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Aralash test rejimi</h2>
+                        <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
+                            Matematika, Fizika, Ona tili, Ingliz tili va Informatika fanlaridan tasodifiy tanlangan 30 ta savol bilan universal bilimingizni sinang.
+                        </p>
+                    </div>
+                    <button onclick="startQuiz('mixed')" class="w-full md:w-auto shrink-0 px-7 py-3.5 rounded-xl bg-white text-indigo-700 font-bold text-base shadow-lg hover:bg-indigo-50 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <span>Testni boshlash</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TEST ISHLASH EKRANI -->
+        <section id="quiz-screen" class="hidden max-w-3xl mx-auto animate-slide-up">
+            <!-- Yuqori ma'lumotlar paneli -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="quiz-subject-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
+                        Fan nomi
+                    </span>
+                    <span id="quiz-progress-text" class="text-sm font-bold text-slate-700 dark:text-slate-300">
+                        1 / 30 savol
+                    </span>
+                </div>
+
+                <!-- Taymer -->
+                <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="quiz-timer" class="text-sm font-mono font-bold text-slate-800 dark:text-slate-200">00:00</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300 ease-out" style="width: 3.33%"></div>
+            </div>
+
+            <!-- Savol kartochkasi -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="question-subject-tag" class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider"></span>
+                    <span class="hidden sm:inline-block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Klaviatura: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">1–4</kbd> tanlash, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Enter</kbd> keyingi
+                    </span>
+                </div>
+
+                <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-6">
+                    Savol matni...
+                </h2>
+
+                <!-- Variantlar -->
+                <div id="options-container" class="space-y-3">
+                    <!-- JavaScript orqali to'ldiriladi -->
+                </div>
+
+                <!-- Izoh qismi -->
+                <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border animate-fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="shrink-0 mt-0.5"></div>
+                        <div>
+                            <h4 id="explanation-title" class="font-bold text-sm sm:text-base mb-1"></h4>
+                            <p id="explanation-text" class="text-sm leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pastki tugmalar -->
+                <div class="mt-7 flex items-center justify-between gap-4 pt-5 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="goHome()" class="px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+                        Bosh sahifaga qaytish
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition-all flex items-center gap-2">
+                        <span id="next-btn-text">Keyingi savol</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NATIJALAR EKRANI -->
+        <section id="result-screen" class="hidden max-w-3xl mx-auto animate-slide-up">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center mb-6">
+                <div id="result-emoji" class="text-5xl sm:text-6xl mb-4">🎉</div>
+                <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+                    Ajoyib natija!
+                </h2>
+                <p id="result-message" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-lg mx-auto mb-8">
+                    Siz barcha savollarga munosib javob berdingiz!
+                </p>
+
+                <!-- Statistika kartochkalari -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-8">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Ball</span>
+                        <span id="result-score" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0 / 30</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Foiz</span>
+                        <span id="result-percent" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">To'g'ri / Xato</span>
+                        <span class="text-xl sm:text-2xl font-extrabold">
+                            <span id="result-correct" class="text-emerald-600 dark:text-emerald-400">0</span>
+                            <span class="text-slate-400 text-base">/</span>
+                            <span id="result-wrong" class="text-rose-600 dark:text-rose-400">0</span>
+                        </span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Vaqt</span>
+                        <span id="result-time" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-200">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Harakat tugmalari -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="restartQuiz()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Qayta urinish</span>
+                    </button>
+                    <button onclick="goHome()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold transition-all">
+                        Bosh sahifaga qaytish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Javoblar tahlili bo'limi -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Javoblar tahlili</h3>
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+                        <button id="filter-mistakes-btn" onclick="renderReview('mistakes')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+                            Faqat xatolar
+                        </button>
+                        <button id="filter-all-btn" onclick="renderReview('all')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400">
+                            Barcha javoblar
+                        </button>
+                    </div>
+                </div>
+                <div id="review-list" class="space-y-4">
+                    <!-- JavaScript orqali to'ldiriladi -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70">
+        <p class="font-medium text-slate-700 dark:text-slate-300 mb-1">Mualliflar: Eshnazar, Zohirshox, Oybek</p>
+        <p>© 2026 BilimSinovi — Maktab fanlari bo'yicha interaktiv test platformasi.</p>
+    </footer>
+
+    <!-- JavaScript Mantiqiy Qismi -->
+    <script>
+        // ============================================================
+        // 1. FANLAR VA 150 TA SAVOL BAZASI (Har bir fanda 30 tadan)
+        // ============================================================
+        const subjectsData = [
+            {
+                id: 'math',
+                name: 'Matematika',
+                description: 'Arifmetika, algebra, geometriya, tenglamalar va funksiyalar',
+                color: 'from-blue-500 to-indigo-600',
+                badgeClass: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+                borderHover: 'hover:border-blue-400 dark:hover:border-blue-500',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+                questions: [
+                    { q: "2x + 7 = 19 tenglamaning ildizi nechaga teng?", options: ["5", "6", "7", "8"], answer: 1, explanation: "2x = 19 - 7 => 2x = 12 => x = 6." },
+                    { q: "Uchburchakning ichki burchaklari yig'indisi nechaga teng?", options: ["90°", "180°", "270°", "360°"], answer: 1, explanation: "Har qanday uchburchakning ichki burchaklari yig'indisi 180° ga teng." },
+                    { q: "√144 + 3² ifodaning qiymatini toping.", options: ["15", "18", "21", "24"], answer: 2, explanation: "√144 = 12 va 3² = 9. Demak, 12 + 9 = 21." },
+                    { q: "Tomoni 5 sm bo'lgan kvadratning yuzi nechaga teng?", options: ["20 sm²", "25 sm²", "10 sm²", "30 sm²"], answer: 1, explanation: "Kvadrat yuzi S = a² = 5² = 25 sm²." },
+                    { q: "200 ning 15 foizi nechaga teng?", options: ["25", "30", "35", "40"], answer: 1, explanation: "200 × 15 / 100 = 30." },
+                    { q: "Eng kichik tub son qaysi?", options: ["0", "1", "2", "3"], answer: 2, explanation: "Tub sonlar faqat 1 ga va o'ziga bo'linadigan 1 dan katta sonlar; eng kichigi 2." },
+                    { q: "To'g'ri to'rtburchakning eni 6 sm, bo'yi 8 sm. Uning perimetrini toping.", options: ["14 sm", "24 sm", "28 sm", "48 sm"], answer: 2, explanation: "P = 2(a + b) = 2(6 + 8) = 28 sm." },
+                    { q: "x² - 9 = 0 tenglamaning ildizlari yig'indisi nechaga teng?", options: ["0", "3", "6", "-3"], answer: 0, explanation: "Ildizlari x₁ = 3 va x₂ = -3. Ularning yig'indisi 3 + (-3) = 0." },
+                    { q: "2⁵ + 3³ ifodaning qiymatini toping.", options: ["49", "55", "59", "61"], answer: 2, explanation: "2⁵ = 32 va 3³ = 27. 32 + 27 = 59." },
+                    { q: "12 va 18 sonlarining eng katta umumiy bo'luvchisi (EKUB) nechaga teng?", options: ["2", "3", "6", "36"], answer: 2, explanation: "12 = 2²·3, 18 = 2·3². EKUB(12, 18) = 2·3 = 6." },
+                    { q: "12 va 18 sonlarining eng kichik umumiy karralisi (EKUK) nechaga teng?", options: ["24", "36", "54", "72"], answer: 1, explanation: "EKUK(12, 18) = 2²·3² = 4·9 = 36." },
+                    { q: "y = 3x - 4 chiziqli funksiyada x = 5 bo'lganda y nechaga teng?", options: ["9", "11", "13", "15"], answer: 1, explanation: "y = 3(5) - 4 = 15 - 4 = 11." },
+                    { q: "Katetlari 3 sm va 4 sm bo'lgan to'g'ri burchakli uchburchakning gipotenuzasi qancha?", options: ["5 sm", "6 sm", "7 sm", "8 sm"], answer: 0, explanation: "Pifagor teoremasi: c = √(3² + 4²) = √25 = 5 sm." },
+                    { q: "0,75 sonini oddiy qisqarmas kasr shaklida yozing.", options: ["3/5", "3/4", "7/10", "4/5"], answer: 1, explanation: "0,75 = 75/100 = 3/4." },
+                    { q: "4! (to'rt faktorial) nechaga teng?", options: ["12", "16", "24", "32"], answer: 2, explanation: "4! = 1 × 2 × 3 × 4 = 24." },
+                    { q: "Doiraning radiusi r = 10 sm bo'lsa, uning yuzi π ≈ 3,14 da nechaga teng?", options: ["31,4 sm²", "62,8 sm²", "314 sm²", "100 sm²"], answer: 2, explanation: "S = πr² = 3,14 × 10² = 314 sm²." },
+                    { q: "3x - 5 = x + 9 tenglamani yeching.", options: ["5", "6", "7", "8"], answer: 2, explanation: "3x - x = 9 + 5 => 2x = 14 => x = 7." },
+                    { q: "1/2 + 1/3 + 1/6 yig'indi nechaga teng?", options: ["1/2", "5/6", "1", "7/6"], answer: 2, explanation: "3/6 + 2/6 + 1/6 = 6/6 = 1." },
+                    { q: "Logarifm qiymatini toping: log₂(32) = ?", options: ["4", "5", "6", "8"], answer: 1, explanation: "2⁵ = 32 bo'lgani uchun log₂(32) = 5." },
+                    { q: "Muntazam oltiburchakning bitta ichki burchagi nechaga teng?", options: ["90°", "108°", "120°", "135°"], answer: 2, explanation: "((6 - 2) × 180°) / 6 = 720° / 6 = 120°." },
+                    { q: "(-5) × (-4) + (-6) ifodaning qiymatini toping.", options: ["14", "26", "-14", "-26"], answer: 0, explanation: "(-5)×(-4) = 20. Keyin 20 + (-6) = 14." },
+                    { q: "Mahsulot narxi 80 000 so'm edi, u 25% ga arzonladi. Yangi narxi qancha?", options: ["55 000 so'm", "60 000 so'm", "65 000 so'm", "70 000 so'm"], answer: 1, explanation: "80 000 ning 25% i — 20 000. 80 000 - 20 000 = 60 000 so'm." },
+                    { q: "3 ta odamni bir qatorga necha xil usulda o'tqazish mumkin?", options: ["3", "6", "9", "12"], answer: 1, explanation: "O'rin almashtirishlar soni: P₃ = 3! = 1×2×3 = 6." },
+                    { q: "a³ · a⁴ ifoda nimaga teng?", options: ["a¹²", "a⁷", "2a⁷", "a¹"], answer: 1, explanation: "Bir xil asosli darajalar ko'paytirilganda ko'rsatkichlar qo'shiladi: 3 + 4 = 7." },
+                    { q: "Rombning diagonallari 6 sm va 8 sm bo'lsa, uning yuzi nechaga teng?", options: ["14 sm²", "24 sm²", "48 sm²", "12 sm²"], answer: 1, explanation: "Romb yuzi S = (d₁·d₂)/2 = (6×8)/2 = 24 sm²." },
+                    { q: "f(x) = x² + 1 bo'lsa, f(-3) nechaga teng?", options: ["-8", "8", "10", "-10"], answer: 2, explanation: "f(-3) = (-3)² + 1 = 9 + 1 = 10." },
+                    { q: "Avtomobil 60 km/soat tezlik bilan 2,5 soat yurdi. U qancha yo'l bosdi?", options: ["120 km", "140 km", "150 km", "160 km"], answer: 2, explanation: "s = v × t = 60 × 2,5 = 150 km." },
+                    { q: "5x² - 20 = 0 tenglamaning musbat ildizini toping.", options: ["2", "4", "5", "10"], answer: 0, explanation: "5x² = 20 => x² = 4 => musbat ildizi x = 2." },
+                    { q: "10, 12, 14, 16, 18 sonlarining o'rta arifmetigini toping.", options: ["13", "14", "15", "16"], answer: 1, explanation: "Yig'indi 70, sonlar 5 ta. 70 / 5 = 14." },
+                    { q: "Kubning qirrasi 3 sm bo'lsa, uning hajmi (V) nechaga teng?", options: ["9 sm³", "18 sm³", "27 sm³", "54 sm³"], answer: 2, explanation: "Kub hajmi V = a³ = 3³ = 27 sm³." }
+                ]
+            },
+            {
+                id: 'physics',
+                name: 'Fizika',
+                description: 'Mexanika, elektr, optika, bosim va termodinamika qonunlari',
+                color: 'from-amber-500 to-orange-600',
+                badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+                borderHover: 'hover:border-amber-400 dark:hover:border-amber-500',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+                questions: [
+                    { q: "Xalqaro birliklar tizimida (SI) kuchning birligi nima?", options: ["Joul (J)", "Nyuton (N)", "Vatt (W)", "Paskal (Pa)"], answer: 1, explanation: "Kuch birligi Isaak Nyuton sharafiga Nyuton (N) deb nomlangan." },
+                    { q: "Yorug'likning vakuumdagi tezligi taxminan nechaga teng?", options: ["300 000 km/s", "150 000 km/s", "340 m/s", "100 000 km/s"], answer: 0, explanation: "Yorug'lik vakuumda sekundiga taxminan 300 000 km (3×10⁸ m/s) tezlikda tarqaladi." },
+                    { q: "Zanjirning bir qismi uchun Om qonuni qanday yoziladi?", options: ["I = U · R", "I = U / R", "U = I / R", "R = I / U"], answer: 1, explanation: "Tok kuchi kuchlanishga to'g'ri, qarshilikka teskari proporsional: I = U / R." },
+                    { q: "Normal atmosfera bosimida toza suv necha gradusda qaynaydi?", options: ["80 °C", "90 °C", "100 °C", "120 °C"], answer: 2, explanation: "Normal atmosfera bosimida suv 100 °C da qaynaydi." },
+                    { q: "Erkin tushish tezlanishi (g) Yer yuzasida taxminan nechaga teng?", options: ["5,4 m/s²", "9,8 m/s²", "12,5 m/s²", "6,67 m/s²"], answer: 1, explanation: "Yer sirtida erkin tushish tezlanishi g ≈ 9,8 m/s²." },
+                    { q: "Mexanik ish qaysi formula bilan hisoblanadi?", options: ["A = F · s", "A = m · v", "A = F / s", "A = m · g"], answer: 0, explanation: "Mexanik ish kuch va ko'chish ko'paytmasiga teng: A = F · s." },
+                    { q: "SI sistemasida bosimning birligi nima?", options: ["Nyuton (N)", "Vatt (W)", "Paskal (Pa)", "Amper (A)"], answer: 2, explanation: "Bosim birligi Blez Paskal sharafiga Paskal (Pa) = N/m²." },
+                    { q: "Nyutonning ikkinchi qonuni formulasini toping.", options: ["F = m · a", "F = m / a", "F = p · v", "F = A · t"], answer: 0, explanation: "Jismga ta'sir etuvchi kuch massa va tezlanish ko'paytmasiga teng: F = m · a." },
+                    { q: "Quvvat (P) ning SI sistemasidagi birligi nima?", options: ["Joul", "Vatt", "Volt", "Om"], answer: 1, explanation: "Quvvat birligi Jeyms Uatt sharafiga Vatt (W) = J/s." },
+                    { q: "Zichlik (ρ) qaysi formula bilan topiladi?", options: ["ρ = m · V", "ρ = m / V", "ρ = V / m", "ρ = F / S"], answer: 1, explanation: "Zichlik jism massasining uning hajmiga nisbati: ρ = m / V." },
+                    { q: "Jismning kinetik energiyasi formulasi qaysi?", options: ["E = mgh", "E = mv²/2", "E = F·s", "E = kx²/2"], answer: 1, explanation: "Harakatlanayotgan jismning kinetik energiyasi E = mv²/2." },
+                    { q: "Jismning potensial energiyasi (Yer sirtidan h balandlikda) formulasi?", options: ["E = mgh", "E = mv²/2", "E = P·t", "E = I·U·t"], answer: 0, explanation: "Og'irlik kuchi maydonidagi potensial energiya E = mgh." },
+                    { q: "Elektr qarshiligining SI birligi nima?", options: ["Amper", "Volt", "Om", "Kulon"], answer: 2, explanation: "Elektr qarshiligi birligi Georg Om sharafiga Om (Ω)." },
+                    { q: "Elektr tok kuchi (I) qaysi asbob bilan o'lchanadi?", options: ["Voltmetr", "Ampermetr", "Ommetr", "Barometr"], answer: 1, explanation: "Tok kuchini o'lchash uchun zanjirga ketma-ket ulanadigan ampermetr ishlatiladi." },
+                    { q: "Elektr kuchlanish (U) qaysi asbob bilan o'lchanadi?", options: ["Ampermetr", "Voltmetr", "Dinamometr", "Termometr"], answer: 1, explanation: "Kuchlanishni o'lchash uchun zanjirga parallel ulanadigan voltmetr ishlatiladi." },
+                    { q: "Havodagi tovushning tezligi taxminan nechaga teng?", options: ["340 m/s", "1500 m/s", "300 000 km/s", "100 m/s"], answer: 0, explanation: "20 °C haroratda quruq havoda tovush tezligi taxminan 340 m/s." },
+                    { q: "Atmosfera bosimini o'lchaydigan asbob qaysi?", options: ["Termometr", "Barometr", "Dinamometr", "Spidometr"], answer: 1, explanation: "Atmosfera bosimi barometr yordamida o'lchanadi." },
+                    { q: "Kuchni o'lchaydigan asbob nima deb ataladi?", options: ["Taroz", "Dinamometr", "Barometr", "Menkurka"], answer: 1, explanation: "Kuchni o'lchash uchun dinamometr ishlatiladi." },
+                    { q: "Guk qonuni (elastiklik kuchi) qanday ifodalanadi?", options: ["F = kx", "F = ma", "F = μN", "F = ρgV"], answer: 0, explanation: "Deformatsiyada vujudga keladigan elastiklik kuchi F = kx." },
+                    { q: "Arximed kuchi qaysi formula bilan hisoblanadi?", options: ["F = ρgV", "F = mgh", "F = P·S", "F = mv"], answer: 0, explanation: "Suyuqlik yoki gazdagi jismga ta'sir etuvchi itaruvchi kuch F = ρgV." },
+                    { q: "Impuls (p) ning formulasi qaysi?", options: ["p = m · v", "p = F / S", "p = m · a", "p = m · g"], answer: 0, explanation: "Jism impulsi massa va tezlik ko'paytmasiga teng: p = m · v." },
+                    { q: "Absolute nol harorat Selsiy shkalasida nechaga teng?", options: ["-100 °C", "-273,15 °C", "0 °C", "-373 °C"], answer: 1, explanation: "0 K (Kelvin) = -273,15 °C." },
+                    { q: "Suyuqliklarda bosim barcha yo'nalishlarda bir xil uzatilishini qaysi qonun aytadi?", options: ["Arximed qonuni", "Paskal qonuni", "Nyuton qonuni", "Om qonuni"], answer: 1, explanation: "Bu Paskal qonunidir." },
+                    { q: "Quyoshdan Yerga issiqlik asosan qaysi usul bilan yetib keladi?", options: ["Konveksiya", "Issiqlik o'tkazuvchanlik", "Nurlanish", "Diffuziya"], answer: 2, explanation: "Vakuum orqali issiqlik faqat nurlanish (radiatsiya) orqali uzatiladi." },
+                    { q: "Tok kuchi birligi nima?", options: ["Volt", "Amper", "Vatt", "Joul"], answer: 1, explanation: "Tok kuchi birligi — Amper (A)." },
+                    { q: "Yorug'likning sinishi sababi nima?", options: ["Har xil muhitda yorug'lik tezligining turlichaligi", "Yorug'likning yutilishi", "Magnit maydoni", "Havo bosimi"], answer: 0, explanation: "Yorug'lik bir muhitdan ikkinchisiga o'tganda tezligi o'zgarishi tufayli sinadi." },
+                    { q: "Qavariq linza qanday linza hisoblanadi?", options: ["Yig'uvchi linza", "Sochuvchi linza", "Yassi ko'zgu", "Prizma"], answer: 0, explanation: "O'rtasi chetlaridan qalin bo'lgan qavariq linza nurlarni yig'adi." },
+                    { q: "Muzning normal bosimda erish harorati nechaga teng?", options: ["-10 °C", "0 °C", "4 °C", "10 °C"], answer: 1, explanation: "Normal bosimda muz 0 °C da eriydi." },
+                    { q: "Elektr zaryadining SI birligi nima?", options: ["Amper", "Kulon", "Volt", "Farad"], answer: 1, explanation: "Elektr zaryadi birligi — Kulon (C)." },
+                    { q: "O'zgarmas tok zanjirida quvvat (P) formulasi qaysi?", options: ["P = U · I", "P = U / I", "P = I / U", "P = R / U"], answer: 0, explanation: "Elektr quvvati kuchlanish va tok kuchi ko'paytmasiga teng: P = U · I." }
+                ]
+            },
+            {
+                id: 'uzbek',
+                name: 'Ona tili',
+                description: 'Imlo, fonetika, morfologiya, sintaksis va uslubiyat',
+                color: 'from-emerald-500 to-teal-600',
+                badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+                borderHover: 'hover:border-emerald-400 dark:hover:border-emerald-500',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+                questions: [
+                    { q: "Hozirgi o'zbek adabiy tilida nechta unli tovush mavjud?", options: ["5 ta", "6 ta", "7 ta", "8 ta"], answer: 1, explanation: "O'zbek adabiy tilida 6 ta unli tovush bor: a, i, u, o, o', e." },
+                    { q: "Qaysi so'z turkumi shaxs va narsaning harakatini bildiradi?", options: ["Ot", "Sifat", "Fe'l", "Ravish"], answer: 2, explanation: "Fe'l — shaxs va narsaning harakat-holatini bildiradi." },
+                    { q: "Qaysi qatordagi so'zlar o'zaro sinonim hisoblanadi?", options: ["Katta - kichik", "Osmon - samo", "Oq - qora", "Kunduz - tun"], answer: 1, explanation: "Sinonimlar — ma'nosi yaqin so'zlar: osmon - samo." },
+                    { q: "'Kitob' so'zining to'g'ri tushum kelishigi shakli qaysi?", options: ["Kitobni", "Kitobdi", "Kitobg'a", "Kitobda"], answer: 0, explanation: "Tushum kelishigi qo'shimchasi adabiy tilda '-ni'." },
+                    { q: "Qaysi so'z imlo qoidalariga ko'ra to'g'ri yozilgan?", options: ["Xashar", "Hashar", "Xashor", "Hashor"], answer: 1, explanation: "Bu so'z 'h' harfi bilan yoziladi: hashar." },
+                    { q: "Gapning bosh bo'laklari qaysilar?", options: ["Ega va kesim", "Aniqlovchi va to'ldiruvchi", "Hol va ega", "Kesim va hol"], answer: 0, explanation: "Gapning bosh bo'laklari — ega va kesim." },
+                    { q: "Qaysi so'z turkumi predmetning belgisini bildiradi?", options: ["Ot", "Sifat", "Son", "Olmosh"], answer: 1, explanation: "Sifat — qanday? qanaqa? so'rog'iga javob bo'lib, belgini bildiradi." },
+                    { q: "O'zbek tilida nechta kelishik mavjud?", options: ["4 ta", "5 ta", "6 ta", "7 ta"], answer: 2, explanation: "Bosh, qaratqich, tushum, jo'nalish, o'rin-payt, chiqish — jami 6 ta." },
+                    { q: "Qaysi qatorda antonim juftlik berilgan?", options: ["Baland - past", "Yaxshi - durust", "Gul - chechak", "Yuz - bet"], answer: 0, explanation: "Antonimlar qarama-qarshi ma'noli so'zlar: baland - past." },
+                    { q: "O'zbek lotin alifbosida nechta harf bor?", options: ["26 ta", "28 ta", "29 ta", "30 ta"], answer: 2, explanation: "O'zbek lotin alifbosida 26 ta harf va 3 ta harf birikmasi — jami 29 ta harf (tutuq belgisi alifbo tarkibida sanalmaydi)." },
+                    { q: "Fonetika nimani o'rganadi?", options: ["Gap tuzilishini", "Nutq tovushlarini", "So'z ma'nolarini", "Tinish belgilarini"], answer: 1, explanation: "Fonetika tilning tovush tizimini o'rganadigan bo'lim." },
+                    { q: "O'zbek tilida urg'u odatda so'zning qaysi bo'g'iniga tushadi?", options: ["Birinchi", "Oxirgi", "O'rta", "Ikkinchi"], answer: 1, explanation: "O'zbek tilidagi ko'pchilik so'zlarda urg'u oxirgi bo'g'inga tushadi." },
+                    { q: "Qaysi so'zda tovush tushishi ro'y bergan?", options: ["O'g'li", "Kitoblar", "Maktabga", "Bolalik"], answer: 0, explanation: "'O'g'il' + 'i' = 'o'g'li' (i tovushi tushgan)." },
+                    { q: "Omonim so'z qaysi qatorda?", options: ["Ot (hayvon) - ot (ism)", "Yorug' - qorong'u", "Chiroyli - go'zal", "Katta - ulkan"], answer: 0, explanation: "Omonimlar — shakli bir xil, ma'nosi har xil so'zlar." },
+                    { q: "Morfologiya nimani o'rganadi?", options: ["Tinish belgilarini", "So'z turkumlarini", "Tovushlarni", "Imlo qoidalarini"], answer: 1, explanation: "Morfologiya so'z turkumlari va ularning shakllarini o'rganadi." },
+                    { q: "Sintaksis nimani o'rganadi?", options: ["So'z birikmasi va gapni", "Nutq tovushlarini", "Lug'at boyligini", "Harflarni"], answer: 0, explanation: "Sintaksis so'z birikmalari va gap qurilishini o'rganadi." },
+                    { q: "Qaysi qatordagi so'z 'x' harfi bilan yoziladi?", options: ["Xalq", "Hamma", "Hayot", "Harakat"], answer: 0, explanation: "'Xalq' so'zi 'x' harfi bilan to'g'ri yoziladi." },
+                    { q: "Sifatning orttirma darajasi qaysi?", options: ["Qizilroq", "Qip-qizil", "Qizil", "Och qizil"], answer: 1, explanation: "'Qip-qizil' — kuchaytirma/orttirma daraja." },
+                    { q: "Buyruq gap oxirida qanday tinish belgisi qo'yiladi?", options: ["So'roq belgisi", "Undov yoki nuqta", "Ko'p nuqta", "Tire"], answer: 1, explanation: "Buyruq gaplar oxirida ohangga ko'ra nuqta yoki undov belgisi qo'yiladi." },
+                    { q: "Ko'makchi qaysi qatorda berilgan?", options: ["Uchun", "Chiroyli", "Yugurdi", "Beshta"], answer: 0, explanation: "'Uchun', 'bilan', 'kabi', 'sari' — ko'makchilardir." },
+                    { q: "Undalma qatnashgan gapda undalma qanday belgi bilan ajratiladi?", options: ["Nuqta", "Vergul", "Qavs", "Ikki nuqta"], answer: 1, explanation: "Undalma gap boshida, o'rtasida yoki oxirida vergul bilan ajratiladi." },
+                    { q: "Qaysi so'z turkumi shaxs va narsa o'rnida ishlatiladi?", options: ["Olmosh", "Ravish", "Son", "Bog'lovchi"], answer: 0, explanation: "Olmosh (men, sen, u, biz...) boshqa so'zlar o'rnida qo'llaniladi." },
+                    { q: "Tutuq belgisi to'g'ri qo'yilgan so'zni toping.", options: ["Ma'no", "Ma'rifatli", "Ikkala javob ham to'g'ri", "Sa'lo"], answer: 2, explanation: "'Ma'no' ham, 'ma'rifatli' ham tutuq belgisi bilan to'g'ri yozilgan." },
+                    { q: "Sodda gapning necha xil turi bor (ifoda maqsadiga ko'ra)?", options: ["2 xil", "3 xil", "4 xil", "5 xil"], answer: 2, explanation: "Darak, so'roq, buyruq va istak (undov) gaplar." },
+                    { q: "'Tez', 'sekin', 'kecha', 'bugun' so'zlari qaysi so'z turkumiga kiradi?", options: ["Sifat", "Ravish", "Fe'l", "Ot"], answer: 1, explanation: "Bular harakatning tarzi va paytini bildiruvchi ravishlardir." },
+                    { q: "Qaysi gapda ikkinchi darajali bo'lak — hol bor?", options: ["U ertaga keladi.", "Qizil olma shirin.", "Men kitob oldim.", "O'qituvchi gapirdi."], answer: 0, explanation: "'Ertaga' — payt holi (qachon?)." },
+                    { q: "Badiiy uslubga xos belgi qaysi?", options: ["Ilmiy atamalar ko'pligi", "Obrazlilik va ta'sirchanlik", "Rasmiy hujjat shakli", "Qisqa buyruqlar"], answer: 1, explanation: "Badiiy uslub obrazlilik va hissiy ta'sirchanlikka asoslanadi." },
+                    { q: "Jo'nalish kelishigi qo'shimchasi qaysi?", options: ["-ga (-ka, -qa)", "-da", "-dan", "-ning"], answer: 0, explanation: "Jo'nalish kelishigi qo'shimchasi: -ga, -ka, -qa." },
+                    { q: "Qaysi so'z qo'shma so'z hisoblanadi?", options: ["Oshqozon", "Gulzor", "Maktablar", "Yaxshiroq"], answer: 0, explanation: "'Osh' + 'qozon' = oshqozon (ikkita o'zakdan yasalgan qo'shma so'z)." },
+                    { q: "Tinish belgilarini o'rganadigan bo'lim nima deb ataladi?", options: ["Punktuatsiya", "Orfografiya", "Leksikologiya", "Fonetika"], answer: 0, explanation: "Punktuatsiya — tinish belgilari qoidalarini o'rganuvchi bo'lim." }
+                ]
+            },
+            {
+                id: 'english',
+                name: 'Ingliz tili',
+                description: 'Grammar (tenses, articles, conditionals), vocabulary va muloqot',
+                color: 'from-rose-500 to-pink-600',
+                badgeClass: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300',
+                borderHover: 'hover:border-rose-400 dark:hover:border-rose-500',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>`,
+                questions: [
+                    { q: "She ___ to school every day.", options: ["go", "goes", "going", "went"], answer: 1, explanation: "Present Simple zamonida 3-shaxs birlik bilan fe'lga -s/-es qo'shiladi: goes." },
+                    { q: "What is the plural form of 'child'?", options: ["childs", "childes", "children", "childrens"], answer: 2, explanation: "'Child' noto'g'ri ot bo'lib, ko'pligi 'children'." },
+                    { q: "Choose the antonym for 'expensive'.", options: ["Big", "Cheap", "Fast", "Heavy"], answer: 1, explanation: "'Expensive' (qimmat) so'zining ziddi 'cheap' (arzon)." },
+                    { q: "I have lived in Tashkent ___ 2018.", options: ["for", "since", "in", "at"], answer: 1, explanation: "Aniq boshlanish vaqti (2018) bilan 'since' ishlatiladi." },
+                    { q: "Which word is a synonym for 'smart'?", options: ["Lazy", "Intelligent", "Angry", "Slow"], answer: 1, explanation: "'Smart' so'zining ma'nodoshi 'intelligent' (aqlli)." },
+                    { q: "Yesterday, they ___ football in the park.", options: ["play", "plays", "played", "playing"], answer: 2, explanation: "'Yesterday' Past Simple zamonini bildiradi: played." },
+                    { q: "Choose the correct article: She is ___ honest person.", options: ["a", "an", "the", "no article"], answer: 1, explanation: "'Honest' unli tovush bilan boshlangani uchun 'an' ishlatiladi." },
+                    { q: "This book is ___ than that one.", options: ["good", "better", "best", "more good"], answer: 1, explanation: "'Good' sifatining qiyosiy darajasi 'better'." },
+                    { q: "He is the ___ student in our class.", options: ["tall", "taller", "tallest", "most tall"], answer: 2, explanation: "Orttirma darajada (the ...) 'tallest' ishlatiladi." },
+                    { q: "We ___ watching TV when he arrived.", options: ["was", "were", "are", "be"], answer: 1, explanation: "Past Continuous zamonida 'we' bilan 'were' ishlatiladi." },
+                    { q: "If it rains tomorrow, we ___ at home.", options: ["stay", "will stay", "stayed", "staying"], answer: 1, explanation: "First Conditional: If + Present Simple, will + V1." },
+                    { q: "The letter ___ written by Ali yesterday.", options: ["is", "was", "were", "are"], answer: 1, explanation: "Past Simple Passive Voice: was + V3 (written)." },
+                    { q: "You ___ wear a seatbelt while driving. It's the law.", options: ["must", "can", "might", "could"], answer: 0, explanation: "Qonuniy majburiyatni bildirish uchun 'must' ishlatiladi." },
+                    { q: "There isn't ___ milk left in the fridge.", options: ["many", "much", "a few", "several"], answer: 1, explanation: "'Milk' sanalmaydigan ot bo'lgani uchun 'much' ishlatiladi." },
+                    { q: "My birthday is ___ October.", options: ["on", "in", "at", "by"], answer: 1, explanation: "Oylar bilan 'in' predlogi ishlatiladi: in October." },
+                    { q: "The meeting starts ___ 9 o'clock.", options: ["in", "on", "at", "to"], answer: 2, explanation: "Aniq soat vaqti bilan 'at' predlogi ishlatiladi: at 9 o'clock." },
+                    { q: "What is the past participle (V3) of 'go'?", options: ["went", "going", "gone", "goes"], answer: 2, explanation: "Go — went — gone." },
+                    { q: "They haven't finished their homework ___.", options: ["already", "yet", "just", "since"], answer: 1, explanation: "Inkor gaplarda Present Perfect bilan 'yet' oxirida keladi." },
+                    { q: "___ you speak English fluently?", options: ["Do", "Are", "Is", "Does"], answer: 0, explanation: "Present Simple savol gapida 'you' bilan 'Do' ishlatiladi." },
+                    { q: "She is interested ___ learning Python.", options: ["on", "at", "in", "for"], answer: 2, explanation: "Barqaror ibora: to be interested in." },
+                    { q: "Choose the correct spelling:", options: ["Beautifull", "Beautiful", "Beutiful", "Beatiful"], answer: 1, explanation: "To'g'ri yozilishi: Beautiful." },
+                    { q: "How ___ books do you have?", options: ["much", "many", "little", "any"], answer: 1, explanation: "'Books' sanaladigan ot bo'lgani uchun 'many'." },
+                    { q: "He doesn't have ___ money right now.", options: ["some", "any", "many", "a"], answer: 1, explanation: "Inkor gaplarda odatda 'any' ishlatiladi." },
+                    { q: "What is the opposite of 'borrow'?", options: ["Give", "Lend", "Take", "Buy"], answer: 1, explanation: "'Borrow' (qarzga olmoq) — 'lend' (qarzga bermoq)." },
+                    { q: "She ___ never been to London.", options: ["have", "has", "is", "was"], answer: 1, explanation: "'She' bilan Present Perfect yordamchi fe'li 'has'." },
+                    { q: "Look! The bus ___ coming.", options: ["is", "are", "was", "be"], answer: 0, explanation: "Hozirgi davomli zamon (Present Continuous): The bus is coming." },
+                    { q: "If I ___ rich, I would travel the world.", options: ["am", "was", "were", "will be"], answer: 2, explanation: "Second Conditionalda 'if I were...' shakli ishlatiladi." },
+                    { q: "Choose the synonym for 'begin'.", options: ["Finish", "Stop", "Start", "End"], answer: 2, explanation: "'Begin' va 'start' — boshlamoq." },
+                    { q: "He runs very ___.", options: ["quick", "quickly", "quicker", "quickest"], answer: 1, explanation: "Fe'lni (runs) aniqlash uchun ravish (quickly) ishlatiladi." },
+                    { q: "I am looking forward to ___ you.", options: ["see", "seeing", "saw", "seen"], answer: 1, explanation: "'Look forward to' iborasidan keyin gerund (V-ing) keladi: seeing." }
+                ]
+            },
+            {
+                id: 'cs',
+                name: 'Informatika',
+                description: 'Sanoq sistemalari, Python/HTML, arxitektura va tarmoqlar',
+                color: 'from-violet-500 to-purple-600',
+                badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
+                borderHover: 'hover:border-violet-400 dark:hover:border-violet-500',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`,
+                questions: [
+                    { q: "1 bayt necha bitga teng?", options: ["4 bit", "8 bit", "16 bit", "1024 bit"], answer: 1, explanation: "Axborot o'lchov birliklarida 1 bayt = 8 bit." },
+                    { q: "Veb-sahifa tuzilishini belgilash tili qaysi?", options: ["HTML", "Python", "Excel", "Photoshop"], answer: 0, explanation: "HTML — HyperText Markup Language." },
+                    { q: "Ikkilik sanoq sistemasidagi 1010 soni o'nlikda nechaga teng?", options: ["8", "10", "12", "14"], answer: 1, explanation: "1·8 + 0·4 + 1·2 + 0·1 = 10." },
+                    { q: "Kompyuterning 'miyasi' deb ataladigan qurilma qaysi?", options: ["Monitor", "Protsessor (CPU)", "Sichqoncha", "Printer"], answer: 1, explanation: "CPU barcha hisoblash va mantiqiy amallarni bajaradi." },
+                    { q: "Internetda xavfsiz ulanish protokoli qaysi?", options: ["HTTP", "FTP", "HTTPS", "SMTP"], answer: 2, explanation: "HTTPS ma'lumotlarni shifrlangan holda uzatadi." },
+                    { q: "Tezkor xotira (RAM) ning asosiy xususiyati nima?", options: ["Elektr o'chganda ma'lumotlar o'chadi", "Fayllarni yillab saqlaydi", "Faqat chop etadi", "Grafikani chizadi"], answer: 0, explanation: "RAM energiyaga bog'liq xotira hisoblanadi." },
+                    { q: "1 Kilobayt (KB) odatda necha baytga teng?", options: ["100 bayt", "512 bayt", "1000 bayt", "1024 bayt"], answer: 3, explanation: "Ikkilik tizimda 1 KB = 2¹⁰ = 1024 bayt." },
+                    { q: "O'nlik sanoq sistemasidagi 15 soni o'n oltilik (HEX) da qanday yoziladi?", options: ["E", "F", "10", "A"], answer: 1, explanation: "HEX tizimida: A=10, B=11, C=12, D=13, E=14, F=15." },
+                    { q: "Veb-sahifalarga dizayn va rang berish tili qaysi?", options: ["HTML", "CSS", "SQL", "C++"], answer: 1, explanation: "CSS (Cascading Style Sheets) sahifa ko'rinishini bezaydi." },
+                    { q: "Python tilida ekranga matn chiqarish funksiyasi qaysi?", options: ["echo()", "print()", "console.log()", "write()"], answer: 1, explanation: "Pythonda ma'lumot chiqarish uchun print() ishlatiladi." },
+                    { q: "Python tilida izoh (comment) qaysi belgi bilan boshlanadi?", options: ["//", "#", "/*", "<!--"], answer: 1, explanation: "Pythonda bir qatorli izoh '#' belgisi bilan boshlanadi." },
+                    { q: "Algoritmning 'tarmoqlanuvchi' tuzilmasi qaysi kalit so'z bilan yoziladi?", options: ["for", "if / else", "while", "def"], answer: 1, explanation: "Shart tekshirish va tarmoqlanish uchun if / else ishlatiladi." },
+                    { q: "Mantiqiy AND (VA) amalida 1 AND 0 natijasi nima bo'ladi?", options: ["0", "1", "2", "True"], answer: 0, explanation: "AND amalida ikkala qiymat ham 1 bo'lsagina natija 1 bo'ladi." },
+                    { q: "Mantiqiy OR (YOKI) amalida 1 OR 0 natijasi nima bo'ladi?", options: ["0", "1", "False", "Null"], answer: 1, explanation: "OR amalida kamida bitta qiymat 1 bo'lsa natija 1 bo'ladi." },
+                    { q: "Quyidagilardan qaysi biri kiritish (input) qurilmasi?", options: ["Monitor", "Klaviatura", "Printer", "Karnay"], answer: 1, explanation: "Klaviatura ma'lumot kiritish uchun xizmat qiladi." },
+                    { q: "Quyidagilardan qaysi biri chiqarish (output) qurilmasi?", options: ["Skaner", "Mikrofon", "Printer", "Sichqoncha"], answer: 2, explanation: "Printer ma'lumotni qog'ozga chiqaradi." },
+                    { q: "Operatsion tizim qaysi qatorda berilgan?", options: ["Microsoft Word", "Linux", "Google Chrome", "Adobe Photoshop"], answer: 1, explanation: "Linux — operatsion tizim (Windows, macOS kabi)." },
+                    { q: "IPv4 manzili necha bitdan iborat?", options: ["16 bit", "32 bit", "64 bit", "128 bit"], answer: 1, explanation: "IPv4 manzili 4 ta oktetdan, ya'ni 32 bitdan iborat." },
+                    { q: "DNS xizmatining vazifasi nima?", options: ["Domen nomini IP manzilga aylantirish", "Viruslarni tozalash", "Fayllarni arxivlash", "Matn tahrirlash"], answer: 0, explanation: "DNS domenlarni (masalan, google.com) IP manzillarga o'giradi." },
+                    { q: "Ma'lumotlar bazasi bilan ishlash tili qaysi?", options: ["HTML", "CSS", "SQL", "JSON"], answer: 2, explanation: "SQL (Structured Query Language) — ma'lumotlar bazasi so'rovlar tili." },
+                    { q: "Fishing (Phishing) nima?", options: ["Foydalanuvchini aldab parol yoki ma'lumot olish", "Kompyuter o'yini", "Dasturlash usuli", "Tez internet"], answer: 0, explanation: "Fishing — soxta sahifa yoki xat orqali maxfiy ma'lumotlarni o'g'irlash." },
+                    { q: "Ma'lumotni doimiy saqlaydigan qurilma qaysi?", options: ["RAM", "SSD / HDD", "Registr", "Kesh xotira"], answer: 1, explanation: "SSD va HDD doimiy xotira qurilmalaridir." },
+                    { q: "Pythonda ro'yxat (list) qaysi qavs bilan yaratiladi?", options: ["()", "{}", "[]", "<>"], answer: 2, explanation: "Pythonda list kvadrat qavslar [] ichida yoziladi." },
+                    { q: "Takrorlanuvchi algoritm (tsikl) qaysi?", options: ["if", "for", "break", "return"], answer: 1, explanation: "'for' va 'while' — takrorlanish (tsikl) operatorlari." },
+                    { q: "1001₂ + 0011₂ ikkilik qo'shish natijasi nima?", options: ["1010₂", "1100₂", "1110₂", "1000₂"], answer: 1, explanation: "9 + 3 = 12 => ikkilikda 1100₂." },
+                    { q: "HTML da eng katta sarlavha tegi qaysi?", options: ["<h6>", "<h1>", "<head>", "<title>"], answer: 1, explanation: "<h1> — eng katta sarlavha tegi." },
+                    { q: "Kompyuter tarmog'ida ma'lumotlarni yo'naltiruvchi qurilma nima?", options: ["Router (Marshrutizator)", "Monitor", "Klaviatura", "Proyektor"], answer: 0, explanation: "Router paketlarni tarmoqlar orasida yo'naltiradi." },
+                    { q: "Git nima uchun ishlatiladi?", options: ["Rasm chizish", "Kod versiyalarini boshqarish", "Musiqa tinglash", "Video montaj"], answer: 1, explanation: "Git — dastur kodlari versiyalarini nazorat qilish tizimi." },
+                    { q: "Ikkita faktorli autentifikatsiya (2FA) nima beradi?", options: ["Qo'shimcha xavfsizlik qatlami", "Katta xotira", "Tezroq CPU", "Yaxshi ekran"], answer: 0, explanation: "2FA paroldan tashqari ikkinchi tasdiqni (kod, SMS) talab qiladi." },
+                    { q: "O'nlikdagi 8 soni ikkilik sanoq sistemasida qanday yoziladi?", options: ["100", "1000", "1010", "1100"], answer: 1, explanation: "8 = 2³ => ikkilikda 1000." }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 2. HOLAT (STATE) O'ZGARUVCHILARI
+        // ============================================================
+        let currentSubjectId = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswersLog = []; // { question, subjectName, userAnswer, correctAnswer, explanation, isCorrect }
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        let isAnswered = false;
+
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const homeNavBtn = document.getElementById('home-nav-btn');
+
+        // ============================================================
+        // 3. LIGHT / DARK MAVZU
+        // ============================================================
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlEl = document.documentElement;
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('bilimsinovi_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                htmlEl.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('bilimsinovi_theme', isDark ? 'dark' : 'light');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        });
+
+        // ============================================================
+        // 4. BOSH SAHIFA KARTOCHKALARI
+        // ============================================================
+        function renderSubjects() {
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = subjectsData.map(subject => `
+                <div onclick="startQuiz('${subject.id}')" class="subject-card cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 ${subject.borderHover} shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${subject.color} text-white flex items-center justify-center shadow-md">
+                                ${subject.icon}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                ${subject.questions.length} ta savol
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1.5">${subject.name}</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">${subject.description}</p>
+                    </div>
+                    <div class="flex items-center text-sm font-bold text-indigo-600 dark:text-indigo-400 group">
+                        <span>Testni boshlash</span>
+                        <svg class="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // ============================================================
+        // 5. TESTNI BOSHLASH VA TAYMER
+        // ============================================================
+        function startQuiz(subjectId) {
+            currentSubjectId = subjectId;
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswersLog = [];
+            secondsElapsed = 0;
+
+            const badge = document.getElementById('quiz-subject-badge');
+
+            if (subjectId === 'mixed') {
+                let allQs = [];
+                subjectsData.forEach(s => {
+                    s.questions.forEach(q => allQs.push({ ...q, subjectName: s.name }));
+                });
+                currentQuestions = shuffleArray(allQs).slice(0, 30);
+                badge.textContent = "Aralash test";
+                badge.className = "px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300";
+            } else {
+                const subject = subjectsData.find(s => s.id === subjectId);
+                currentQuestions = shuffleArray(subject.questions).map(q => ({ ...q, subjectName: subject.name }));
+                badge.textContent = subject.name;
+                badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${subject.badgeClass}`;
+            }
+
+            homeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            homeNavBtn.classList.remove('hidden');
+
+            startTimer();
+            renderQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('quiz-timer').textContent = formatTime(secondsElapsed);
+        }
+
+        // ============================================================
+        // 6. SAVOLNI KO'RSATISH VA JAVOBNI TEKSHIRISH
+        // ============================================================
+        function renderQuestion() {
+            isAnswered = false;
+            const qObj = currentQuestions[currentQuestionIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-text').textContent = `${currentQuestionIndex + 1} / ${total} savol`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+            document.getElementById('question-subject-tag').textContent = qObj.subjectName;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            document.getElementById('explanation-box').classList.add('hidden');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.add('hidden');
+            document.getElementById('next-btn-text').textContent =
+                currentQuestionIndex === total - 1 ? "Natijani ko'rish" : "Keyingi savol";
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = qObj.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" data-idx="${idx}" class="option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 flex items-center gap-3.5 focus:outline-none">
+                    <span class="letter-badge w-8 h-8 shrink-0 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center font-bold text-sm text-slate-700 dark:text-slate-200">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const qObj = currentQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const isCorrect = selectedIndex === qObj.answer;
+
+            if (isCorrect) score++;
+
+            userAnswersLog.push({
+                number: currentQuestionIndex + 1,
+                question: qObj.q,
+                subjectName: qObj.subjectName,
+                userAnswer: qObj.options[selectedIndex],
+                correctAnswer: qObj.options[qObj.answer],
+                explanation: qObj.explanation,
+                isCorrect
+            });
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'dark:hover:border-indigo-500', 'hover:bg-indigo-50/40', 'dark:hover:bg-indigo-950/30');
+                const badge = btn.querySelector('.letter-badge');
+
+                if (idx === qObj.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'dark:border-emerald-500');
+                    badge.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200');
+                    badge.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40', 'dark:border-rose-500');
+                    badge.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200');
+                    badge.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('explanation-icon');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-200', 'text-rose-900', 'dark:bg-rose-950/40', 'dark:border-rose-800', 'dark:text-rose-200');
+
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-200');
+                expIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+                expTitle.textContent = "To'g'ri javob!";
+            } else {
+                expBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900', 'dark:bg-rose-950/40', 'dark:border-rose-800', 'dark:text-rose-200');
+                expIcon.innerHTML = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+                expTitle.textContent = "Noto'g'ri javob";
+            }
+
+            expText.textContent = qObj.explanation;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Klaviatura qulayligi: 1-4 javob tanlash, Enter keyingi savolga o'tish
+        document.addEventListener('keydown', (e) => {
+            if (quizScreen.classList.contains('hidden')) return;
+
+            if (!isAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+                const idx = parseInt(e.key, 10) - 1;
+                selectAnswer(idx);
+            } else if (isAnswered && e.key === 'Enter') {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        // ============================================================
+        // 7. NATIJALAR EKRANI VA JAVOBLAR TAHLILI
+        // ============================================================
+        function showResults() {
+            clearInterval(timerInterval);
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const total = currentQuestions.length;
+            const wrong = total - score;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('result-score').textContent = `${score} / ${total}`;
+            document.getElementById('result-percent').textContent = `${percent}%`;
+            document.getElementById('result-correct').textContent = score;
+            document.getElementById('result-wrong').textContent = wrong;
+            document.getElementById('result-time').textContent = formatTime(secondsElapsed);
+
+            const emojiEl = document.getElementById('result-emoji');
+            const titleEl = document.getElementById('result-title');
+            const msgEl = document.getElementById('result-message');
+
+            if (percent === 100) {
+                emojiEl.textContent = "🏆";
+                titleEl.textContent = "Mukammal natija!";
+                msgEl.textContent = "Siz barcha 30 ta savolga bexato javob berdingiz. Bilimingizga qoyil!";
+            } else if (percent >= 80) {
+                emojiEl.textContent = "🎉";
+                titleEl.textContent = "Ajoyib natija!";
+                msgEl.textContent = "Juda yuqori ko'rsatkich! Kichik xatolarni ko'rib chiqing va yanada mukammal bo'ling.";
+            } else if (percent >= 55) {
+                emojiEl.textContent = "👏";
+                titleEl.textContent = "Yaxshi harakat!";
+                msgEl.textContent = "Yomon emas, lekin mavzularni yana bir bor takrorlab chiqish foydali bo'ladi.";
+            } else {
+                emojiEl.textContent = "💪";
+                titleEl.textContent = "Hali hammasi oldinda!";
+                msgEl.textContent = "Xatolardan xulosa chiqaring va qayta urinib ko'ring. Har bir mashq sizni kuchliroq qiladi.";
+            }
+
+            renderReview(wrong > 0 ? 'mistakes' : 'all');
+        }
+
+        function renderReview(mode) {
+            const mistakesBtn = document.getElementById('filter-mistakes-btn');
+            const allBtn = document.getElementById('filter-all-btn');
+            const listEl = document.getElementById('review-list');
+
+            const activeClasses = ['bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-600', 'dark:text-slate-400'];
+
+            if (mode === 'mistakes') {
+                mistakesBtn.classList.add(...activeClasses);
+                mistakesBtn.classList.remove(...inactiveClasses);
+                allBtn.classList.remove(...activeClasses);
+                allBtn.classList.add(...inactiveClasses);
+            } else {
+                allBtn.classList.add(...activeClasses);
+                allBtn.classList.remove(...inactiveClasses);
+                mistakesBtn.classList.remove(...activeClasses);
+                mistakesBtn.classList.add(...inactiveClasses);
+            }
+
+            const items = mode === 'mistakes'
+                ? userAnswersLog.filter(item => !item.isCorrect)
+                : userAnswersLog;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 text-emerald-600 dark:text-emerald-400 font-semibold">
+                        🎉 Xatolar yo'q! Barcha savollarga to'g'ri javob berdingiz.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => `
+                <div class="p-5 rounded-2xl border ${item.isCorrect ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/30 dark:bg-rose-950/20'}">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold ${item.isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} uppercase">
+                            Savol #${item.number} • ${item.isCorrect ? "To'g'ri" : "Xato"}
+                        </span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700">
+                            ${item.subjectName}
+                        </span>
+                    </div>
+                    <p class="font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base">${item.question}</p>
+                    <div class="space-y-1 text-sm mb-3">
+                        <p class="${item.isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} font-medium">
+                            ${item.isCorrect ? '✓' : '✗'} Sizning javobingiz: <span class="font-semibold">${item.userAnswer}</span>
+                        </p>
+                        ${!item.isCorrect ? `<p class="text-emerald-700 dark:text-emerald-400 font-medium">✓ To'g'ri javob: <span class="font-semibold">${item.correctAnswer}</span></p>` : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                        <strong class="text-slate-800 dark:text-slate-100">Izoh:</strong> ${item.explanation}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function restartQuiz() {
+            startQuiz(currentSubjectId);
+        }
+
+        function goHome() {
+            clearInterval(timerInterval);
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            homeNavBtn.classList.add('hidden');
+        }
+
+        // Ishga tushirish
+        initTheme();
+        renderSubjects();
+    </script>
+</body>
+</html>
